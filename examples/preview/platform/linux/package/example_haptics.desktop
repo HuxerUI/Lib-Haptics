@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Haptics Preview
+Exec=example_haptics
+Icon=example_haptics
+Categories=Utility;
+Terminal=false

@@ -1,0 +1,20 @@
+// Select the same platform implementation as CMake and let huxerui.rules generate the public module interface.
+
+import std;
+import mcpp;
+import huxerui.rules;
+
+int main() {
+    huxerui::rules::options options{.sources = {"src/haptics.cpp"}};
+    const std::string_view os = mcpp::target_os();
+    if (std::string_view(mcpp::target_env()) == "android") {
+        options.sources.push_back("platform/android/src/main/cpp/android_haptics.cpp");
+    } else if (os == "ios") {
+        options.sources.push_back("platform/ios/src/ios_haptics.mm");
+    } else if (os == "macos") {
+        options.sources.push_back("platform/macos/src/macos_haptics.mm");
+    } else {
+        options.sources.push_back("src/haptics_unavailable.cpp");
+    }
+    return huxerui::rules::configure(std::move(options)) ? 0 : 1;
+}
